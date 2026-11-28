@@ -15,6 +15,10 @@ The service protocol's part of an mrepo's structure: the service state, booted, 
 
 ## Runtime config
 
+The link to the schema registry, `avro/registry/link.json` (of the
+runtime package's type `link`, `{ "uri": "local/avro-registry" }`), is
+its setup's the same way: laid in when this package is the one deployed.
+
 The state and the hooks are runtime config: laid in only when this
 package is the one deployed, the last of its own list. Linked into
 another package's list, such as a component's, they are not laid in, and

@@ -10,9 +10,9 @@ The package passed its `full` set: all 18 units, 314 of 314 tests and 2061 of 20
 | Units | 18 of 18 passed |
 | Tests | 314 of 314 passed |
 | Asserts | 2061 of 2061 passed |
-| Run | 2026-11-28 08:31 UTC |
+| Run | 2026-11-28 21:07 UTC |
 | Bare | v1.36.0 |
-| Content | `3cec63ccefc7c75c4dae7be61de2e45ecddfe1c2b47e518b609e11c7e652f745` |
+| Content | `7a89b69596e6fb84679c8b67124b4aa904842074c7b2bf9f1bb5d2dae97cc746` |
 
 ## Units
 
@@ -24,7 +24,7 @@ The package passed its `full` set: all 18 units, 314 of 314 tests and 2061 of 20
 | `/test/mrepo` | passed | 1 of 1 | 1 of 1 |
 | `/test/package` | passed | 1 of 1 | 1 of 1 |
 | `/test/modules/pear-full-square/mrepo-base-info` | passed | 11 of 11 | 92 of 92 |
-| `/test/modules/pear-full-square/mrepo-base-request` | passed | 31 of 31 | 324 of 324 |
+| `/test/modules/pear-full-square/mrepo-base-request` | passed | 31 of 31 | 321 of 321 |
 | `/test/modules/pear-full-square/mrepo-base-service` | passed | 3 of 3 | 21 of 21 |
 | `/test/modules/pear-full-square/mrepo-base-xpath` | passed | 9 of 9 | 98 of 98 |
 | `/test/modules/pear-full-square/mycelium-avro` | passed | 9 of 9 | 73 of 73 |
@@ -35,6 +35,6 @@ The package passed its `full` set: all 18 units, 314 of 314 tests and 2061 of 20
 | `/test/modules/pear-full-square/mycelium-value-json` | passed | 1 of 1 | 3 of 3 |
 | `/test/modules/pear-full-square/mycelium-xpath` | passed | 22 of 22 | 152 of 152 |
 | `/test/modules/pear-full-square/mycelium-xpath-physical` | passed | 12 of 12 | 91 of 91 |
-| `/test/modules/pear-full-square/pkgm-base-check` | passed | 28 of 28 | 98 of 98 |
+| `/test/modules/pear-full-square/pkgm-base-check` | passed | 28 of 28 | 101 of 101 |
 
 Written by the package's pre-release from `full.json`, beside it. The content is the hash of the bundle that was tested, its test reports left out.
