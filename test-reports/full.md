@@ -1,6 +1,6 @@
 # Test report: haiccing/base-package-service
 
-The package passed its `full` set: all 18 units, 319 of 319 tests and 2103 of 2103 asserts.
+The package passed its `full` set: all 18 units, 320 of 320 tests and 2115 of 2115 asserts.
 
 | | |
 |---|---|
@@ -8,11 +8,11 @@ The package passed its `full` set: all 18 units, 319 of 319 tests and 2103 of 21
 | Set | `full` |
 | Result | passed |
 | Units | 18 of 18 passed |
-| Tests | 319 of 319 passed |
-| Asserts | 2103 of 2103 passed |
-| Run | 2026-11-29 10:32 UTC |
+| Tests | 320 of 320 passed |
+| Asserts | 2115 of 2115 passed |
+| Run | 2026-11-29 23:53 UTC |
 | Bare | v1.36.0 |
-| Content | `9a9e7167325c48ee5dabe7c67135969540441023cfd30a9d29a32e4790042da5` |
+| Content | `70e3d1f843d33a9dc81aabd9c506785673416330677464ac984ffeb973e8495f` |
 
 ## Units
 
@@ -24,7 +24,7 @@ The package passed its `full` set: all 18 units, 319 of 319 tests and 2103 of 21
 | `/test/mrepo` | passed | 1 of 1 | 1 of 1 |
 | `/test/package` | passed | 1 of 1 | 1 of 1 |
 | `/test/modules/pear-full-square/mrepo-base-info` | passed | 11 of 11 | 92 of 92 |
-| `/test/modules/pear-full-square/mrepo-base-request` | passed | 36 of 36 | 343 of 343 |
+| `/test/modules/pear-full-square/mrepo-base-request` | passed | 37 of 37 | 355 of 355 |
 | `/test/modules/pear-full-square/mrepo-base-service` | passed | 3 of 3 | 21 of 21 |
 | `/test/modules/pear-full-square/mrepo-base-xpath` | passed | 9 of 9 | 98 of 98 |
 | `/test/modules/pear-full-square/mycelium-avro` | passed | 9 of 9 | 73 of 73 |

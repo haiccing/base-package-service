@@ -1,8 +1,8 @@
 {
   "package": "haiccing/base-package-service",
-  "content": "9a9e7167325c48ee5dabe7c67135969540441023cfd30a9d29a32e4790042da5",
+  "content": "70e3d1f843d33a9dc81aabd9c506785673416330677464ac984ffeb973e8495f",
   "bare": "v1.36.0",
-  "date": "2026-11-29T10:32:10.961Z",
+  "date": "2026-11-29T23:53:18.741Z",
   "set": "full",
   "ok": true,
   "units": [
@@ -88,12 +88,12 @@
       "unit": "/test/modules/pear-full-square/mrepo-base-request",
       "ok": true,
       "tests": {
-        "passed": 36,
-        "total": 36
+        "passed": 37,
+        "total": 37
       },
       "asserts": {
-        "passed": 343,
-        "total": 343
+        "passed": 355,
+        "total": 355
       },
       "failures": []
     },
