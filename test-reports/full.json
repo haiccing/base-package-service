@@ -1,8 +1,8 @@
 {
   "package": "haiccing/base-package-service",
-  "content": "cb59ec49672e35b896f78303dc5010308d21c9fd4de447a21bef8c598c30ccec",
+  "content": "32ecb3187d822afa6a3957e99efd79297fb33a3ca3989b07cdea0b7ddbe5d632",
   "bare": "v1.36.0",
-  "date": "2026-11-30T09:27:22.189Z",
+  "date": "2026-11-30T22:33:56.420Z",
   "set": "full",
   "ok": true,
   "units": [
@@ -101,12 +101,12 @@
       "unit": "/test/modules/pear-full-square/mrepo-base-request",
       "ok": true,
       "tests": {
-        "passed": 38,
-        "total": 38
+        "passed": 39,
+        "total": 39
       },
       "asserts": {
-        "passed": 369,
-        "total": 369
+        "passed": 341,
+        "total": 341
       },
       "failures": []
     },
@@ -127,12 +127,12 @@
       "unit": "/test/modules/pear-full-square/mrepo-base-xpath",
       "ok": true,
       "tests": {
-        "passed": 9,
-        "total": 9
+        "passed": 10,
+        "total": 10
       },
       "asserts": {
-        "passed": 97,
-        "total": 97
+        "passed": 101,
+        "total": 101
       },
       "failures": []
     },
@@ -153,12 +153,12 @@
       "unit": "/test/modules/pear-full-square/mycelium-container-document",
       "ok": true,
       "tests": {
-        "passed": 6,
-        "total": 6
+        "passed": 1,
+        "total": 1
       },
       "asserts": {
-        "passed": 42,
-        "total": 42
+        "passed": 8,
+        "total": 8
       },
       "failures": []
     },
@@ -172,6 +172,19 @@
       "asserts": {
         "passed": 804,
         "total": 804
+      },
+      "failures": []
+    },
+    {
+      "unit": "/test/modules/pear-full-square/mycelium-topic-folder",
+      "ok": true,
+      "tests": {
+        "passed": 9,
+        "total": 9
+      },
+      "asserts": {
+        "passed": 50,
+        "total": 50
       },
       "failures": []
     },
@@ -248,8 +261,8 @@
         "total": 28
       },
       "asserts": {
-        "passed": 106,
-        "total": 106
+        "passed": 108,
+        "total": 108
       },
       "failures": []
     }

@@ -10,7 +10,8 @@ import test from '../../modules/node_modules/brittle/index.js'
 import { readFileSync, readdirSync, existsSync } from '../../modules/node_modules/bare-fs/index.js'
 import { join, dirname } from '../../modules/node_modules/bare-path/index.js'
 import { fileURLToPath } from '../../modules/node_modules/bare-url/index.js'
-import { check, SERVICE_STATE, pathOf, latest } from '../../modules/pear-full-square/mrepo-base-request/index.js'
+import { check, SERVICE_STATE, HOOKS as HOOKS_TOPIC, hooksRecord } from '../../modules/pear-full-square/mrepo-base-request/index.js'
+import { pathOf, latest } from '../../modules/pear-full-square/mycelium-topic-folder/index.js'
 import * as mounted from '../../protocol.js'
 
 const pkg = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
@@ -38,7 +39,8 @@ const FIRST = json('mrepo', 'runtime', 'service-state', 'first.json')
 const LAID = pathOf(SERVICE_STATE, 1795312345678)
 function execution (state, hooks = brought) {
   const files = { [LAID]: Buffer.from(JSON.stringify({ ...FIRST, offset: 1795312345678, value: { state } })) }
-  { const texts = {}; for (const [name, command] of Object.entries(hooks)) { const tr = name.split('/')[0]; texts[tr] = (texts[tr] ?? '') + command.join(' ') + '\n' } for (const [tr, text] of Object.entries(texts)) files[`/runtime/hooks/${tr}.haicc`] = Buffer.from(text) }
+  // its hooks as they are laid: one record, the document by transition
+  { const texts = {}; for (const [name, command] of Object.entries(hooks)) { const tr = name.split('/')[0]; texts[tr] = (texts[tr] ?? '') + command.join(' ') + '\n' } if (Object.keys(texts).length) files[pathOf(HOOKS_TOPIC, 1795312345600)] = Buffer.from(JSON.stringify(hooksRecord(texts, 1795312345600))) }
   const waited = []
   const writes = []
   const exec = {
@@ -89,26 +91,25 @@ test('its config in effect: a request checked on each state, allowed only where 
   }
   t.is(check({ protocol: 'service', action: 'start', uri: ['main', '.'] }, { service: { state: 'booted' }, protocols, active }), 'not now: service start (the service is booted)', 'a refusal says the state the service is in')
   t.is(check({ protocol: 'service', action: 'start', uri: ['main', 'host'] }, { service: { state: 'initialised' }, protocols, active }), 'not offered: service start at host', 'anywhere but the mrepo itself: not offered')
-  t.is(check({ protocol: 'service', action: 'start', uri: ['main', '.'] }, { service: { state: 'initialised' }, protocols, active: {} }), 'not now: service start (service is not active; the service is initialised)', 'not activated: refused whatever the state')
+  t.is(check({ protocol: 'service', action: 'start', uri: ['main', '.'] }, { service: { state: 'initialised' }, protocols }), null, 'nothing of activation: no gate for now, the state alone')
 })
 
 test('its structure: the state it starts in, and its list of packages', (t) => {
   t.alike([FIRST.topic, FIRST.offset, FIRST.headers.valueType, FIRST.value], ['/runtime/service-state', null, 'haiccing/base-package-service/service-state', { state: 'booted' }], 'an mrepo it defines starts booted: its service state topic\'s first record, laid (its offset given as it is laid)')
   const list = json('mrepo', 'packages', '.layer.json').packages
-  t.alike(list, ['haiccing/base-package-runtime', 'haiccing/base-package-info', 'haiccing/base-package-help', 'haiccing/base-package-protocol', 'haiccing/base-package-service'], 'deployed alone: the runtime, info, help, the protocol protocol, itself last')
+  t.alike(list, ['haiccing/base-package-runtime', 'haiccing/base-package-info', 'haiccing/base-package-protocol', 'haiccing/base-package-service'], 'deployed alone: the runtime, info, the protocol protocol, itself last')
 })
 
 // The hooks it brings, each named here with its command: deployed alone,
 // what the mrepo offers from its boot, and what its initialise does.
 const HOOKS = {
-  'boot/1': ['protocol/activate', '.', 'help'],
-  'boot/2': ['protocol/activate', '.', 'info'],
-  'boot/3': ['protocol/activate', '.', 'runtime'],
-  'boot/4': ['protocol/activate', '.', 'service'],
+  'boot/1': ['protocol/activate', '.', 'info'],
+  'boot/2': ['protocol/activate', '.', 'runtime'],
+  'boot/3': ['protocol/activate', '.', 'service'],
   'initialise/1': ['info/extract']
 }
 
-test('its hooks, file by file: at boot help, info, runtime and service activated; on initialise the info extracted', (t) => {
+test('its hooks, file by file: at boot info, runtime and service activated; on initialise the info extracted', (t) => {
   t.alike(brought, HOOKS, 'each hook file, its transition, each line its command; none that is not named here')
   t.absent(Object.keys(brought).some(n => /^(start|stop|shutdown)\//.test(n)), 'none on start, stop or shutdown: deployed alone it has no door to open')
 })

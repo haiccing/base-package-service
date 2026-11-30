@@ -16,7 +16,7 @@ on a minimal execution in memory, over the package's own service state
   repeat, idempotent); no argument, no target, no default.
 - **Its config in effect**: a request checked on each state: allowed
   only where the action names the state, refused with the state it is in;
-  not offered anywhere but the mrepo itself; refused when not activated.
+  not offered anywhere but the mrepo itself.
 - **Its structure**: the state an mrepo it defines starts in, `booted`,
   the first record of its service state topic (`runtime/service-state`,
   laid: its offset null, its value's type named); its list of packages,

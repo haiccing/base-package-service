@@ -15,7 +15,8 @@ import { join, dirname, resolve } from '../../modules/node_modules/bare-path/ind
 import { fileURLToPath } from '../../modules/node_modules/bare-url/index.js'
 import Bundle from '../../modules/node_modules/bare-bundle/index.js'
 import { typeOf, valid, compatible, uriOf, partsOf } from '../../modules/pear-full-square/mycelium-avro/index.js'
-import { SERVICE_STATE, pathOf, latest } from '../../modules/pear-full-square/mrepo-base-request/index.js'
+import { SERVICE_STATE } from '../../modules/pear-full-square/mrepo-base-request/index.js'
+import { pathOf, latest } from '../../modules/pear-full-square/mycelium-topic-folder/index.js'
 import * as mounted from '../../protocol.js'
 
 const pkg = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
@@ -35,7 +36,7 @@ const composed = () => {
   const all = { ...named }
   typeOf(of('json'), all)
   const RECORD = of('record')
-  return typeOf({ ...RECORD, name: `${STATE.name}.${partsOf(RECORD.name).type}`, fields: [...RECORD.fields, { name: 'value', type: STATE.name, doc: 'its value' }] }, all)
+  return typeOf({ ...RECORD, name: `${STATE.name}.${partsOf(RECORD.name).type}`, fields: [...RECORD.fields, { name: 'value', type: ['null', STATE.name], default: null, doc: 'its value; none: a tombstone' }] }, all)
 }
 // An execution as moveTo sees it: the runtime layer's files by URI, the
 // first record laid (stamped: its offset given).
