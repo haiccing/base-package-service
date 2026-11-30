@@ -2,11 +2,13 @@
 
 The service protocol: it manages the service state of an mrepo's external API.
 
-Every mrepo is service managed, its list including this package; the
-boot mrepo, the root, is the one exception: nothing upstream manages
-it. The state starts at `booted`; `initialise` and `start` open its
+An mrepo whose list includes this package is service managed; the boot
+mrepo, the root, has none (nothing upstream manages it), nor has the
+schema registry. The state starts at `booted`; `initialise` and `start` open its
 external API, `stop` and `shutdown` close it, the runtime running on.
-Each action runs its transition's hooks, then moves the state.
+Each action runs its transition's hooks, then moves the state. The
+state is a topic of the runtime layer, `/runtime/service-state`, a record
+each move, its value of this package's type `service-state` (`types/`).
 
 ## Links
 
@@ -16,6 +18,7 @@ Each action runs its transition's hooks, then moves the state.
 - [shutdown](modules/pear-full-square/mrepo-base-service/external/shutdown/)
 - [howto](howto/)
 - [mrepo](mrepo/)
+- [types](types/)
 - [test](test/)
 - [test-reports](test-reports/)
 - [modules](modules/)

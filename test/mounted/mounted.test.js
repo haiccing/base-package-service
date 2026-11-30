@@ -10,7 +10,7 @@ import test from '../../modules/node_modules/brittle/index.js'
 import { readFileSync, readdirSync, existsSync } from '../../modules/node_modules/bare-fs/index.js'
 import { join, dirname } from '../../modules/node_modules/bare-path/index.js'
 import { fileURLToPath } from '../../modules/node_modules/bare-url/index.js'
-import { check } from '../../modules/pear-full-square/mrepo-base-request/index.js'
+import { check, SERVICE_STATE, pathOf, latest } from '../../modules/pear-full-square/mrepo-base-request/index.js'
 import * as mounted from '../../protocol.js'
 
 const pkg = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
@@ -32,9 +32,12 @@ const brought = {}
 for (const f of existsSync(hooksDir) ? readdirSync(hooksDir).sort() : []) readFileSync(join(hooksDir, f), 'utf8').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')).forEach((l, i) => { brought[`${f.replace(/\.haicc$/, '')}/${i + 1}`] = l.split(/\s+/) })
 
 // An execution as an action sees it: the runtime layer's files by URI (the
-// state, the hooks), the commands it is asked to run kept in order.
+// state, its topic's first record, as the package lays it, stamped; the
+// hooks), the commands it is asked to run kept in order.
+const FIRST = json('mrepo', 'runtime', 'service-state', 'first.json')
+const LAID = pathOf(SERVICE_STATE, 1795312345678)
 function execution (state, hooks = brought) {
-  const files = { '/runtime/service.json': Buffer.from(JSON.stringify({ state })) }
+  const files = { [LAID]: Buffer.from(JSON.stringify({ ...FIRST, offset: 1795312345678, value: { state } })) }
   { const texts = {}; for (const [name, command] of Object.entries(hooks)) { const tr = name.split('/')[0]; texts[tr] = (texts[tr] ?? '') + command.join(' ') + '\n' } for (const [tr, text] of Object.entries(texts)) files[`/runtime/hooks/${tr}.haicc`] = Buffer.from(text) }
   const waited = []
   const writes = []
@@ -52,7 +55,7 @@ function execution (state, hooks = brought) {
     // a job waited for: kept, its lines the runtime's to run; none here
     wait: job => { waited.push(job); return null },
   }
-  const now = () => JSON.parse(files['/runtime/service.json'].toString()).state
+  const now = () => JSON.parse(files[Object.keys(files).filter(p => p.startsWith(`${SERVICE_STATE}/`)).sort().at(-1)].toString()).value.state
   return { exec, waited, writes, now }
 }
 
@@ -90,7 +93,7 @@ test('its config in effect: a request checked on each state, allowed only where 
 })
 
 test('its structure: the state it starts in, and its list of packages', (t) => {
-  t.alike(json('mrepo', 'runtime', 'service.json'), { state: 'booted' }, 'an mrepo that links it starts booted')
+  t.alike([FIRST.topic, FIRST.offset, FIRST.headers.valueType, FIRST.value], ['/runtime/service-state', null, 'haiccing/base-package-service/service-state', { state: 'booted' }], 'an mrepo it defines starts booted: its service state topic\'s first record, laid (its offset given as it is laid)')
   const list = json('mrepo', 'packages', '.layer.json').packages
   t.alike(list, ['haiccing/base-package-runtime', 'haiccing/base-package-info', 'haiccing/base-package-help', 'haiccing/base-package-protocol', 'haiccing/base-package-service'], 'deployed alone: the runtime, info, help, the protocol protocol, itself last')
 })
@@ -115,7 +118,8 @@ test('initialise: its hook file there, the request waits for its lines; resumed,
   t.is(await act('initialise', exec), null, 'it waits: its lines run by the runtime, through the mrepo\'s own inbox')
   t.alike([waited.length, now(), writes], [1, 'booted', []], 'one job; the state not moved yet, nothing written')
   t.alike(await act('initialise', { ...exec, resumed: { status: 'done', message: 'Ran its initialise hook, 1 line:\ninfo/extract', attachments: [] } }), 'The service is initialised: its state is initialised.', 'resumed: what was done, the state now, said')
-  t.alike([now(), writes], ['initialised', ['/runtime/service.json']], 'one write: the state')
+  t.alike([now(), writes.length, writes[0].startsWith(`${SERVICE_STATE}/`), writes[0] > LAID], ['initialised', 1, true, true], 'one write: a record appended to the state\'s topic, after its latest')
+  t.alike((await latest(exec, SERVICE_STATE)).headers, { valueType: 'haiccing/base-package-service/service-state' }, 'its value\'s type named')
 })
 
 test('start, stop, shutdown: no hook file of its own, the state moved at once', async (t) => {
@@ -133,7 +137,7 @@ test('a hook file dropped in by a package that defines the mrepo: each transitio
   t.is(await act('stop', { ...exec }), 'The service was initialised already: nothing moved.', 'stop: no file of its own, at once; on an initialised service a repeat, the state as it is')
   await t.exception(act('shutdown', { ...exec, resumed: { status: 'failed', message: 'line 1: x/last: refused', attachments: [] } }), /hook shutdown: line 1: x\/last: refused/, 'a line that failed: the transition fails, saying which')
   t.alike([now(), waited.length], ['initialised', 1], 'the state not moved by the failure')
-  t.ok(writes.every(w => w === '/runtime/service.json'))
+  t.ok(writes.every(w => w.startsWith(`${SERVICE_STATE}/`)), 'only the state\'s topic written')
 })
 
 test('every action the config names was run here', (t) => {

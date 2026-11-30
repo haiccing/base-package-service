@@ -1,0 +1,12 @@
+{
+  "type": "record",
+  "name": "haiccing.basePackageService.serviceState",
+  "doc": "An mrepo's service state: the value of its runtime layer's service state topic (/runtime/service-state), its latest record the state now; the first laid by the package that defines the mrepo, the last of its list, each move a record appended",
+  "fields": [
+    {
+      "name": "state",
+      "type": "string",
+      "doc": "the state its service is in: booted, initialised or started"
+    }
+  ]
+}
