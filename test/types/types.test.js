@@ -48,6 +48,13 @@ function execution () {
     find: async function (p) { try { return await this.read(p) } catch { return null } },
     log: function (level, event, line) { (this.entries ??= []).push({ level, event, line }) },
     select: async pattern => Object.keys(files).filter(p => p.startsWith(pattern.slice(0, -1))).map(p => [p, {}]),
+    // a URI read logically, as exec.xpath answers (its XPathRequest): a
+    // topic's records from the latest back, each its contents on content()
+    xpath: async uri => {
+      const topic = `/${uri.slice(0, -2)}`
+      const names = Object.keys(files).filter(p => p.startsWith(`${topic}/`)).sort().reverse()
+      return { metadata: () => ({ logical: { mode: 'logical' } }), take: async n => names.slice(0, n).map(p => ({ at: p, kind: 'file', content: async () => JSON.parse(files[p].toString()) })) }
+    },
     put: (uri, bytes) => { files[uri] = Buffer.from(bytes) },
     runtime: { dir: '/x', uri: 'local/x' },
     resumed: null,
