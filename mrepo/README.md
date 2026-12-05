@@ -4,13 +4,14 @@ The service protocol's part of an mrepo's structure: the service state, booted, 
 
 - **`runtime/service-state/first.json`**: the service state's first
   record, `booted` (below).
-- **No commission**: deployed alone, this package is a plain mrepo for a
-  platform to lay a component on (SPLectral's `install`); the platform
-  brings it into service after.
-- **Its hooks** (`runtime/hooks/`): at `boot`, `service`, `info`
-  and `runtime` activated; at `initialise`, its info extracted.
+- **No commission**: deployed alone, this package is a plain mrepo,
+  brought into service by whoever deployed it (`service/initialise`,
+  then `service/start`).
+- **Its hooks** (`runtime/hooks/`): at `boot`, `haici`, `help`,
+  `info`, `runtime` and `service` activated; at `initialise`, its info extracted.
 - **Its packages** (`packages/.layer.json`): the runtime, the info
-  protocol, the protocol protocol, and this package last.
+  protocol, the help protocol, the haici protocol, the protocol
+  protocol, and this package last.
 
 ## Runtime config
 

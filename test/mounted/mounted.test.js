@@ -104,15 +104,17 @@ test('its config in effect: a request checked on each state, allowed only where 
 test('its structure: the state it starts in, and its list of packages', (t) => {
   t.alike([FIRST.topic, FIRST.offset, FIRST.headers.valueType, FIRST.value], ['/runtime/service-state', null, 'haiccing/base-package-service/service-state', { state: 'booted' }], 'an mrepo it defines starts booted: its service state topic\'s first record, laid (its offset given as it is laid)')
   const list = json('mrepo', 'packages', '.layer.json').packages
-  t.alike(list, ['haiccing/base-package-runtime', 'haiccing/base-package-info', 'haiccing/base-package-protocol', 'haiccing/base-package-service'], 'deployed alone: the runtime, info, the protocol protocol, itself last')
+  t.alike(list, ['haiccing/base-package-runtime', 'haiccing/base-package-info', 'haiccing/base-package-help', 'haiccing/base-package-haici', 'haiccing/base-package-protocol', 'haiccing/base-package-service'], 'deployed alone: the runtime, info, help, haici, the protocol protocol, itself last')
 })
 
 // The hooks it brings, each named here with its command: deployed alone,
 // what the mrepo offers from its boot, and what its initialise does.
 const HOOKS = {
-  'boot/1': ['protocol/activate', '.', 'info'],
-  'boot/2': ['protocol/activate', '.', 'runtime'],
-  'boot/3': ['protocol/activate', '.', 'service'],
+  'boot/1': ['protocol/activate', '.', 'haici'],
+  'boot/2': ['protocol/activate', '.', 'help'],
+  'boot/3': ['protocol/activate', '.', 'info'],
+  'boot/4': ['protocol/activate', '.', 'runtime'],
+  'boot/5': ['protocol/activate', '.', 'service'],
   'initialise/1': ['info/extract']
 }
 

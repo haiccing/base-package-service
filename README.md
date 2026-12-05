@@ -28,7 +28,12 @@ each move, its value of this package's type `service-state` (`types/`).
 - **Setup**: an mrepo's setup is its `initialise` hook, a visible state,
   not its runtime's start.
 - **The door**: a `start` hook that activates what sits behind it, a
-  `stop` hook that deactivates it.
+  `stop` hook that deactivates it. A plane a package defines beside
+  `haicc` (a component's SPLectral plane, its pages) is behind it:
+  opened at `start`, closed at `stop` (the human, 2026-12-03: "Would
+  you tie it in with the service protocol?"; designed with
+  `base-package-splectral`); `haicc`, the management plane, stays open
+  whatever the state.
 - **Refused, not held**: a request its state does not allow is
   received and answered `not now`.
 - **Into service**: a package's `commission` hook brings its mrepo into
@@ -39,6 +44,8 @@ each move, its value of this package's type `service-state` (`types/`).
 
 - [base-package-runtime](../base-package-runtime/)
 - [base-package-info](../base-package-info/)
+- [base-package-help](../base-package-help/)
+- [base-package-haici](../base-package-haici/)
 - [base-package-protocol](../base-package-protocol/)
 
 ## Config
